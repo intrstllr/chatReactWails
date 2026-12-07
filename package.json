@@ -1,0 +1,11 @@
+{
+  "name": "realtime-tracker",
+  "private": true,
+  "scripts": {
+    "proto:gen": "buf generate",
+    "backend:dev": "go -C backend run ./cmd/server"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.72.0"
+  }
+}

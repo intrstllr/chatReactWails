@@ -1,0 +1,31 @@
+:root {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #edf2f6;
+  background: #10151d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --accent: #d5f58f;
+  --line: #2b333d;
+  --surface: #181f28;
+  --text: #edf2f6;
+  --muted: #8793a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 360px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  color: #10151d;
+  background: var(--accent);
+}

@@ -1,0 +1,21 @@
+version: v2
+plugins:
+  - remote: buf.build/protocolbuffers/go:v1.36.11
+    out: backend/gen
+    opt: paths=source_relative
+
+  - remote: buf.build/connectrpc/go:v1.20.0
+    out: backend/gen
+    opt: paths=source_relative
+
+  - local:
+      - node
+      - frontend/node_modules/@bufbuild/protoc-gen-es/bin/protoc-gen-es
+    out: frontend/src/shared/api/gen
+    opt: target=ts
+
+  - local:
+      - node
+      - frontend/node_modules/@connectrpc/protoc-gen-connect-es/bin/protoc-gen-connect-es
+    out: frontend/src/shared/api/gen
+    opt: target=ts

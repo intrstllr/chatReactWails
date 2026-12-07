@@ -1,0 +1,20 @@
+# Wails build output
+build/bin/
+
+# Frontend dependencies & build
+frontend/node_modules/
+frontend/dist/
+
+# Go binaries and test files
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,166 @@
+syntax = "proto3";
+
+package tracking.v1;
+
+option go_package = "tracker/backend/gen/tracking/v1;trackingv1";
+
+import "google/protobuf/timestamp.proto";
+
+service TrackingService {
+  rpc GetMap(GetMapRequest) returns (GetMapResponse);
+  rpc ImportMap(ImportMapRequest) returns (ImportMapResponse);
+  rpc GetSnapshot(GetSnapshotRequest) returns (GetSnapshotResponse);
+  rpc PublishPosition(PublishPositionRequest) returns (PublishPositionResponse);
+  rpc WatchPositions(WatchPositionsRequest) returns (stream WatchPositionsResponse);
+  rpc AddPoint(AddPointRequest) returns (AddPointResponse);
+  rpc AddRoute(AddRouteRequest) returns (AddRouteResponse);
+  rpc AddRobot(AddRobotRequest) returns (AddRobotResponse);
+  rpc SetPointRouting(SetPointRoutingRequest) returns (SetPointRoutingResponse);
+  rpc SetRobotRunning(SetRobotRunningRequest) returns (SetRobotRunningResponse);
+}
+
+message GetMapRequest {}
+
+message GetMapResponse {
+  repeated Point points = 1;
+  repeated Route routes = 2;
+  repeated PointRouting routing_rules = 3;
+  string map_name = 4;
+  MapCoordinateSystem coordinate_system = 5;
+}
+
+message MapCoordinateSystem {
+  double source_min_x = 1;
+  double source_max_x = 2;
+  double source_min_y = 3;
+  double source_max_y = 4;
+  double scale = 5;
+  double offset_x = 6;
+  double offset_y = 7;
+}
+
+message ImportMapRequest {
+  string json_content = 1;
+}
+
+message ImportMapResponse {
+  GetMapResponse map = 1;
+}
+
+message Point {
+  string id = 1;
+  string label = 2;
+  double x = 3;
+  double y = 4;
+  PointType type = 5;
+  double source_x = 6;
+  double source_y = 7;
+}
+
+enum PointType {
+  POINT_TYPE_UNSPECIFIED = 0;
+  POINT_TYPE_WAYPOINT = 1;
+  POINT_TYPE_START = 2;
+  POINT_TYPE_END = 3;
+  POINT_TYPE_CHARGING = 4;
+  POINT_TYPE_LOADING = 5;
+}
+
+message AddPointRequest {
+  string label = 1;
+  double x = 2;
+  double y = 3;
+  PointType type = 4;
+}
+
+message AddPointResponse {
+  Point point = 1;
+}
+
+message Route {
+  string id = 1;
+  string from_point_id = 2;
+  string to_point_id = 3;
+  string label = 4;
+  bool repeatable = 5;
+}
+
+message AddRouteRequest {
+  string from_point_id = 1;
+  string to_point_id = 2;
+  bool repeatable = 3;
+}
+
+message AddRouteResponse {
+  Route route = 1;
+}
+
+message AddRobotRequest {
+  string name = 1;
+  string point_id = 2;
+}
+
+message AddRobotResponse {
+  Position position = 1;
+}
+
+message SetPointRoutingRequest {
+  string robot_id = 1;
+  string point_id = 2;
+  string next_point_id = 3;
+}
+
+message SetPointRoutingResponse {
+  PointRouting routing_rule = 1;
+}
+
+message PointRouting {
+  string robot_id = 1;
+  string point_id = 2;
+  string next_point_id = 3;
+}
+
+message SetRobotRunningRequest {
+  string robot_id = 1;
+  bool running = 2;
+}
+
+message SetRobotRunningResponse {
+  Position position = 1;
+}
+
+message GetSnapshotRequest {}
+
+message GetSnapshotResponse {
+  repeated Position positions = 1;
+}
+
+message PublishPositionRequest {
+  string shape_id = 1;
+  string route_id = 2;
+  double x = 3;
+  double y = 4;
+  double heading_degrees = 5;
+}
+
+message PublishPositionResponse {
+  Position position = 1;
+}
+
+message WatchPositionsResponse {
+  Position position = 1;
+}
+
+message Position {
+  string shape_id = 1;
+  string route_id = 2;
+  double x = 3;
+  double y = 4;
+  double heading_degrees = 5;
+  google.protobuf.Timestamp updated_at = 6;
+  string point_id = 7;
+  bool running = 8;
+  bool is_robot = 9;
+}
+
+message WatchPositionsRequest {}
